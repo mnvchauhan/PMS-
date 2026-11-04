@@ -52,9 +52,9 @@ export const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
           <div>
             <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs font-semibold mb-2">
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              <span>Front Desk Operations Portal</span>
+              <span>MNV PMS • Operations Hub</span>
             </div>
-            <h1 className="text-2xl font-extrabold tracking-tight">Welcome to Grand Horizon Hotel</h1>
+            <h1 className="text-2xl font-extrabold tracking-tight">Welcome to MNV Luxury Hotel & Suites</h1>
             <p className="text-slate-300 text-xs mt-1 max-w-xl">
               Live room status, arrival check-in, folio management, and billing in Indian Rupees (₹).
             </p>

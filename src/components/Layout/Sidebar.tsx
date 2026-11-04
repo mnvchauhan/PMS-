@@ -71,12 +71,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, onNavigate, isOpen
         {/* Brand Header */}
         <div className="h-16 px-4 border-b border-slate-200/80 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 via-amber-600 to-amber-700 flex items-center justify-center text-white shadow-md shadow-amber-500/30">
-              <Hotel className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 via-amber-600 to-amber-700 flex items-center justify-center text-white font-black text-xs tracking-tighter shadow-md shadow-amber-500/30">
+              MNV
             </div>
             <div>
-              <div className="font-extrabold text-sm text-slate-900 tracking-tight leading-none">Grand Horizon</div>
-              <div className="text-[10px] font-bold text-amber-600 tracking-wide uppercase mt-0.5">Front Office PMS</div>
+              <div className="font-extrabold text-sm text-slate-900 tracking-tight leading-none">MNV PMS</div>
+              <div className="text-[10px] font-bold text-amber-600 tracking-wide uppercase mt-0.5">Luxury Hotel OS</div>
             </div>
           </div>
           <button

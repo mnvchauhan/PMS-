@@ -142,13 +142,13 @@ export const InvoiceDetail: React.FC<InvoiceDetailProps> = ({ onNavigate, invoic
         {/* Folio Brand Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 pb-6">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-white shadow-md shadow-amber-500/20">
-              <Hotel className="w-6 h-6" />
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-white font-black text-sm tracking-tight shadow-md shadow-amber-500/20">
+              MNV
             </div>
             <div>
-              <h2 className="text-xl font-black text-slate-900 tracking-tight">Grand Horizon Hotel</h2>
-              <p className="text-xs text-slate-500 font-medium">Front Office & Guest Billing Folio</p>
-              <p className="text-[10px] text-slate-400 mt-0.5">GSTIN: 07AAAAA0000A1Z5 &bull; info@grandhorizon.hotel</p>
+              <h2 className="text-xl font-black text-slate-900 tracking-tight">MNV Luxury Hotel & Suites</h2>
+              <p className="text-xs text-slate-500 font-medium">MNV PMS • Guest Billing & Tax Folio</p>
+              <p className="text-[10px] text-slate-400 mt-0.5">GSTIN: 07MNVAA0000M1Z5 &bull; reservations@mnvhotel.com</p>
             </div>
           </div>
 
@@ -280,7 +280,7 @@ export const InvoiceDetail: React.FC<InvoiceDetailProps> = ({ onNavigate, invoic
 
         {/* Footer Note */}
         <div className="text-center text-[10px] text-slate-400 border-t border-slate-100 pt-6">
-          Thank you for choosing Grand Horizon Hotel. We wish you a delightful onward journey!
+          Thank you for choosing MNV Luxury Hotel & Suites. We wish you a delightful onward journey!
         </div>
       </div>
 
