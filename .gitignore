@@ -20,6 +20,12 @@ staticfiles/
 # macOS
 .DS_Store
 
+# Node / Vite
+node_modules/
+dist/
+dist-ssr/
+*.local
+
 # IDEs
 .vscode/
 .idea/
