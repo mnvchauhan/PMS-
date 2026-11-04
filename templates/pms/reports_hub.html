@@ -76,7 +76,7 @@
                 </div>
             </div>
             <div>
-                <div class="stat-value text-success">${{ total_revenue }}</div>
+                <div class="stat-value text-success">₹{{ total_revenue }}</div>
                 <div class="text-muted small mt-1">
                     {{ start_date }} to {{ end_date }}
                 </div>
@@ -137,7 +137,7 @@
                             {% for m in revenue_by_method %}
                             <tr>
                                 <td class="fw-semibold text-dark">{{ m.payment_method }}</td>
-                                <td class="text-end fw-bold text-success fs-6">${{ m.total }}</td>
+                                <td class="text-end fw-bold text-success fs-6">₹{{ m.total }}</td>
                             </tr>
                             {% empty %}
                             <tr>
@@ -148,7 +148,7 @@
                         <tfoot class="border-top bg-light">
                             <tr>
                                 <th class="text-dark">Total Revenue:</th>
-                                <th class="text-end fw-bold text-success fs-5">${{ total_revenue }}</th>
+                                <th class="text-end fw-bold text-success fs-5">₹{{ total_revenue }}</th>
                             </tr>
                         </tfoot>
                     </table>
@@ -236,7 +236,7 @@
                         <td>{{ res.check_in_date|date:"Y-m-d" }}</td>
                         <td>{{ res.check_out_date|date:"Y-m-d" }}</td>
                         <td>{{ res.nights }}</td>
-                        <td><strong class="text-dark">${{ res.estimated_total }}</strong></td>
+                        <td><strong class="text-dark">₹{{ res.estimated_total }}</strong></td>
                         <td>
                             <span class="badge bg-{{ res.status_badge }}">{{ res.get_status_display }}</span>
                         </td>

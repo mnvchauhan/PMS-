@@ -65,7 +65,7 @@
                 <div class="col-sm-6 text-sm-end">
                     <div class="text-muted small text-uppercase fw-semibold" style="font-size: 0.72rem;">Stay Particulars</div>
                     <div class="fw-bold text-dark fs-5">Room {{ invoice.stay.room.room_number }}</div>
-                    <div class="text-secondary small">{{ invoice.stay.room.room_type.name }} (${{ invoice.stay.rate_per_night }}/night)</div>
+                    <div class="text-secondary small">{{ invoice.stay.room.room_type.name }} (₹{{ invoice.stay.rate_per_night }}/night)</div>
                     <div class="text-muted small">
                         Arrival: {{ invoice.stay.check_in_time|date:"M d, Y" }} &bull;
                         Departure: {{ invoice.stay.actual_check_out_time|date:"M d, Y"|default:invoice.stay.expected_check_out }}
@@ -93,8 +93,8 @@
                             <td class="fw-semibold text-dark">{{ item.description }}</td>
                             <td class="small text-muted">{{ item.get_category_display }}</td>
                             <td class="text-center small">{{ item.quantity }}</td>
-                            <td class="text-end small">${{ item.unit_price }}</td>
-                            <td class="text-end fw-bold text-dark">${{ item.amount }}</td>
+                            <td class="text-end small">₹{{ item.unit_price }}</td>
+                            <td class="text-end fw-bold text-dark">₹{{ item.amount }}</td>
                         </tr>
                         {% empty %}
                         <tr>
@@ -105,23 +105,23 @@
                     <tfoot class="border-top">
                         <tr>
                             <td colspan="5" class="text-end fw-semibold">Subtotal:</td>
-                            <td class="text-end fw-semibold text-dark">${{ invoice.subtotal }}</td>
+                            <td class="text-end fw-semibold text-dark">₹{{ invoice.subtotal }}</td>
                         </tr>
                         {% if invoice.discount_amount > 0 %}
                         <tr>
                             <td colspan="5" class="text-end text-success">
                                 Discount {% if invoice.discount_reason %}({{ invoice.discount_reason }}){% endif %}:
                             </td>
-                            <td class="text-end text-success fw-semibold">-${{ invoice.discount_amount }}</td>
+                            <td class="text-end text-success fw-semibold">-₹{{ invoice.discount_amount }}</td>
                         </tr>
                         {% endif %}
                         <tr>
                             <td colspan="5" class="text-end text-muted small">State & Hotel Tax ({{ invoice.tax_rate_percent }}%):</td>
-                            <td class="text-end text-dark">${{ invoice.tax_amount }}</td>
+                            <td class="text-end text-dark">₹{{ invoice.tax_amount }}</td>
                         </tr>
                         <tr class="fs-5 border-top border-dark">
                             <td colspan="5" class="text-end fw-bold">Grand Total:</td>
-                            <td class="text-end fw-bold text-dark">${{ invoice.total_amount }}</td>
+                            <td class="text-end fw-bold text-dark">₹{{ invoice.total_amount }}</td>
                         </tr>
                     </tfoot>
                 </table>
@@ -148,7 +148,7 @@
                                 <td class="fw-semibold text-dark">{{ p.get_payment_method_display }}</td>
                                 <td class="text-muted">{{ p.transaction_id|default:"Direct Front Desk" }}</td>
                                 <td class="text-muted">{{ p.recorded_by.username|default:"System" }}</td>
-                                <td class="text-end fw-bold text-success">${{ p.amount }}</td>
+                                <td class="text-end fw-bold text-success">₹{{ p.amount }}</td>
                             </tr>
                             {% empty %}
                             <tr>
@@ -159,11 +159,11 @@
                         <tfoot class="border-top">
                             <tr>
                                 <td colspan="4" class="text-end fw-bold text-success">Total Payments Received:</td>
-                                <td class="text-end fw-bold text-success">${{ invoice.total_paid }}</td>
+                                <td class="text-end fw-bold text-success">₹{{ invoice.total_paid }}</td>
                             </tr>
                             <tr class="fs-5 bg-light">
                                 <td colspan="4" class="text-end fw-bold text-danger">Balance Due:</td>
-                                <td class="text-end fw-bold text-danger">${{ invoice.balance_due }}</td>
+                                <td class="text-end fw-bold text-danger">₹{{ invoice.balance_due }}</td>
                             </tr>
                         </tfoot>
                     </table>
@@ -215,7 +215,7 @@
                             {{ item_form.quantity }}
                         </div>
                         <div class="col-6">
-                            <label class="form-label fw-semibold small text-secondary">Unit Price ($)</label>
+                            <label class="form-label fw-semibold small text-secondary">Unit Price (₹)</label>
                             {{ item_form.unit_price }}
                         </div>
                     </div>
@@ -245,14 +245,14 @@
                 {% csrf_token %}
                 <div class="modal-body">
                     <div class="alert alert-info small py-2 mb-3">
-                        Outstanding Balance: <strong>${{ invoice.balance_due }}</strong>
+                        Outstanding Balance: <strong>₹{{ invoice.balance_due }}</strong>
                     </div>
                     <div class="mb-3">
                         <label class="form-label fw-semibold small text-secondary">Payment Method</label>
                         {{ payment_form.payment_method }}
                     </div>
                     <div class="mb-3">
-                        <label class="form-label fw-semibold small text-secondary">Amount ($)</label>
+                        <label class="form-label fw-semibold small text-secondary">Amount (₹)</label>
                         {{ payment_form.amount }}
                     </div>
                     <div class="mb-3">

@@ -23,7 +23,7 @@
                                 <span class="fw-semibold text-dark ms-2">{{ ho.date|date:"F d, Y" }}</span>
                             </div>
                             <span class="badge bg-success-subtle text-success fs-6">
-                                Drawer: ${{ ho.cash_in_drawer }}
+                                Drawer: ₹{{ ho.cash_in_drawer }}
                             </span>
                         </div>
 
@@ -62,30 +62,41 @@
                 <form method="post" novalidate>
                     {% csrf_token %}
 
+                    {% if form.errors %}
+                    <div class="alert alert-danger py-2 small mb-3">
+                        <i class="bi bi-exclamation-triangle-fill me-1"></i> Please correct the highlighted errors below.
+                    </div>
+                    {% endif %}
+
                     <div class="mb-3">
                         <label class="form-label fw-semibold small text-secondary">Current Shift <span class="text-danger">*</span></label>
                         {{ form.shift }}
+                        {% if form.shift.errors %}<div class="text-danger small mt-1">{{ form.shift.errors|striptags }}</div>{% endif %}
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label fw-semibold small text-secondary">Date <span class="text-danger">*</span></label>
                         {{ form.date }}
+                        {% if form.date.errors %}<div class="text-danger small mt-1">{{ form.date.errors|striptags }}</div>{% endif %}
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label fw-semibold small text-secondary">Cash Count in Front Desk Drawer ($) <span class="text-danger">*</span></label>
+                        <label class="form-label fw-semibold small text-secondary">Cash Count in Front Desk Drawer (₹) <span class="text-danger">*</span></label>
                         {{ form.cash_in_drawer }}
+                        {% if form.cash_in_drawer.errors %}<div class="text-danger small mt-1">{{ form.cash_in_drawer.errors|striptags }}</div>{% endif %}
                         <div class="form-text small">Enter verified physical cash amount in register.</div>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label fw-semibold small text-secondary">Key Shift Events & Observations <span class="text-danger">*</span></label>
                         {{ form.notes }}
+                        {% if form.notes.errors %}<div class="text-danger small mt-1">{{ form.notes.errors|striptags }}</div>{% endif %}
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label fw-semibold small text-danger">Pending Tasks for Incoming Shift <span class="text-danger">*</span></label>
                         {{ form.pending_matters }}
+                        {% if form.pending_matters.errors %}<div class="text-danger small mt-1">{{ form.pending_matters.errors|striptags }}</div>{% endif %}
                     </div>
 
                     <button type="submit" class="btn btn-primary w-100">

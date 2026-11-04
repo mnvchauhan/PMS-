@@ -71,7 +71,7 @@
                 </div>
             </div>
             <div>
-                <div class="stat-value text-primary">${{ pending_balance_sum }}</div>
+                <div class="stat-value text-primary">₹{{ pending_balance_sum }}</div>
                 <div class="text-muted small mt-1">
                     Outstanding active folios
                 </div>
@@ -128,7 +128,7 @@
                         <div>
                             <div class="fw-bold text-dark">Room {{ dep.room.room_number }} - {{ dep.guest.full_name }}</div>
                             <div class="text-muted" style="font-size: 0.75rem;">
-                                Balance: <strong class="{% if dep.invoice.balance_due > 0 %}text-danger{% else %}text-success{% endif %}">${{ dep.invoice.balance_due }}</strong>
+                                Balance: <strong class="{% if dep.invoice.balance_due > 0 %}text-danger{% else %}text-success{% endif %}">₹{{ dep.invoice.balance_due }}</strong>
                             </div>
                         </div>
                         <a href="{% url 'check_out' dep.pk %}" class="btn btn-sm btn-danger py-1 px-2">
@@ -159,7 +159,7 @@
                     <span class="badge bg-dark text-warning">{{ latest_handover.get_shift_display }}</span>
                     <span class="text-muted small ms-1">{{ latest_handover.date }}</span>
                 </div>
-                <div class="small fw-semibold text-secondary mb-1">Cash in Drawer: <strong class="text-dark">${{ latest_handover.cash_in_drawer }}</strong></div>
+                <div class="small fw-semibold text-secondary mb-1">Cash in Drawer: <strong class="text-dark">₹{{ latest_handover.cash_in_drawer }}</strong></div>
                 <div class="p-2 bg-light rounded border small mb-2 text-secondary" style="max-height: 80px; overflow-y: auto;">
                     <strong>Pending:</strong> {{ latest_handover.pending_matters|default:"No unresolved items." }}
                 </div>
@@ -201,7 +201,7 @@
             <div class="row g-2">
                 {% for r in floor_group.rooms %}
                 <div class="col-4 col-sm-3 col-md-2 col-xl-1">
-                    <div class="p-2 text-center rounded border bg-white shadow-sm position-relative {% if r.status == 'AVAILABLE' %}border-success{% elif r.status == 'OCCUPIED' %}border-danger bg-danger-subtle{% elif r.status == 'RESERVED' %}border-primary bg-primary-subtle{% elif r.status == 'CLEANING' %}border-warning bg-warning-subtle{% else %}border-secondary{% endif %}" title="{{ r.room_type.name }} - ${{ r.effective_rate }}/night">
+                    <div class="p-2 text-center rounded border bg-white shadow-sm position-relative {% if r.status == 'AVAILABLE' %}border-success{% elif r.status == 'OCCUPIED' %}border-danger bg-danger-subtle{% elif r.status == 'RESERVED' %}border-primary bg-primary-subtle{% elif r.status == 'CLEANING' %}border-warning bg-warning-subtle{% else %}border-secondary{% endif %}" title="{{ r.room_type.name }} - ₹{{ r.effective_rate }}/night">
                         <div class="fw-bold fs-6 text-dark">{{ r.room_number }}</div>
                         <div style="font-size: 0.68rem;" class="text-uppercase fw-semibold {% if r.status == 'AVAILABLE' %}text-success{% elif r.status == 'OCCUPIED' %}text-danger{% elif r.status == 'RESERVED' %}text-primary{% elif r.status == 'CLEANING' %}text-warning{% else %}text-secondary{% endif %}">
                             {{ r.status|slice:":4" }}
@@ -278,7 +278,7 @@
                         </td>
                         <td>
                             <strong class="{% if stay.invoice.balance_due > 0 %}text-danger{% else %}text-success{% endif %}">
-                                ${{ stay.invoice.balance_due }}
+                                ₹{{ stay.invoice.balance_due }}
                             </strong>
                         </td>
                         <td class="text-end">
@@ -317,7 +317,7 @@
                 </div>
                 <div class="d-flex align-items-center justify-content-between small text-muted mb-2 border-top pt-2">
                     <span>Dep: <strong class="{% if stay.is_due_today %}text-danger{% else %}text-dark{% endif %}">{{ stay.expected_check_out|date:"M d" }}</strong></span>
-                    <span>Balance: <strong class="{% if stay.invoice.balance_due > 0 %}text-danger{% else %}text-success{% endif %}">${{ stay.invoice.balance_due }}</strong></span>
+                    <span>Balance: <strong class="{% if stay.invoice.balance_due > 0 %}text-danger{% else %}text-success{% endif %}">₹{{ stay.invoice.balance_due }}</strong></span>
                 </div>
                 <div class="d-flex gap-2">
                     <a href="{% url 'invoice_detail' stay.invoice.pk %}" class="btn btn-sm btn-outline-primary flex-fill py-1">

@@ -24,6 +24,13 @@ from .forms import (
 )
 
 
+def get_current_user(request):
+    """Return request.user if authenticated, otherwise None for public access."""
+    if hasattr(request, 'user') and request.user.is_authenticated:
+        return request.user
+    return None
+
+
 def log_activity(user, action, details):
     try:
         ActivityLog.objects.create(
@@ -168,11 +175,19 @@ def room_list(request):
 
 def room_matrix(request):
     """Front Desk visual Room Rack grouped by floor with 1-click status actions."""
+    today = date.today()
     floors = Room.objects.values_list('floor', flat=True).distinct().order_by('floor')
     room_types = RoomType.objects.all()
 
     type_filter = request.GET.get('room_type')
     status_filter = request.GET.get('status')
+
+    unassigned_reservations = Reservation.objects.filter(
+        assigned_room__isnull=True,
+        status='CONFIRMED',
+        check_in_date__lte=today,
+        check_out_date__gte=today
+    ).select_related('guest', 'room_type')
 
     rack_data = []
     for f in floors:
@@ -182,11 +197,16 @@ def room_matrix(request):
         if status_filter:
             f_rooms = f_rooms.filter(status=status_filter)
 
-        # Attach active stay if occupied
+        # Attach active stay if occupied, or confirmed reservation if reserved/arriving
         room_items = []
         for r in f_rooms:
             stay = r.stays.filter(status='ACTIVE').select_related('guest').first()
-            room_items.append({'room': r, 'stay': stay})
+            reservation = r.reservations.filter(
+                status='CONFIRMED',
+                check_in_date__lte=today,
+                check_out_date__gte=today
+            ).select_related('guest').first()
+            room_items.append({'room': r, 'stay': stay, 'reservation': reservation})
 
         rack_data.append({'floor': f, 'items': room_items})
 
@@ -195,6 +215,7 @@ def room_matrix(request):
         'room_types': room_types,
         'selected_type': type_filter,
         'selected_status': status_filter,
+        'unassigned_reservations': unassigned_reservations,
     }
     return render(request, 'pms/room_matrix.html', context)
 
@@ -386,7 +407,7 @@ def reservation_create(request):
         form = ReservationForm(request.POST)
         if form.is_valid():
             res = form.save(commit=False)
-            res.created_by = request.user
+            res.created_by = get_current_user(request)
             res.save()
             # If a room was assigned right away, mark room as RESERVED if check-in is today
             if res.assigned_room and res.check_in_date == date.today():
@@ -491,7 +512,7 @@ def check_in_reservation(request, pk):
                 num_occupants=num_occupants,
                 rate_per_night=reservation.rate_per_night,
                 status='ACTIVE',
-                checked_in_by=request.user,
+                checked_in_by=get_current_user(request),
                 notes=notes
             )
 
@@ -507,7 +528,7 @@ def check_in_reservation(request, pk):
             InvoiceItem.objects.create(
                 invoice=invoice,
                 category='ROOM',
-                description=f"Room Charge ({nights} night{'s' if nights>1 else ''} @ ${reservation.rate_per_night}/night)",
+                description=f"Room Charge ({nights} night{'s' if nights>1 else ''} @ ₹{reservation.rate_per_night}/night)",
                 quantity=nights,
                 unit_price=reservation.rate_per_night,
                 amount=Decimal(str(nights)) * reservation.rate_per_night,
@@ -570,7 +591,7 @@ def walk_in_check_in(request):
                 rate_per_night=rate_per_night,
                 status='CHECKED_IN',
                 special_requests=notes,
-                created_by=request.user
+                created_by=get_current_user(request)
             )
 
             # 3. Mark room occupied
@@ -587,7 +608,7 @@ def walk_in_check_in(request):
                 num_occupants=num_occupants,
                 rate_per_night=rate_per_night,
                 status='ACTIVE',
-                checked_in_by=request.user,
+                checked_in_by=get_current_user(request),
                 notes=f"Walk-in Guest. {notes}"
             )
 
@@ -600,7 +621,7 @@ def walk_in_check_in(request):
             InvoiceItem.objects.create(
                 invoice=invoice,
                 category='ROOM',
-                description=f"Room Charge ({nights} night{'s' if nights>1 else ''} @ ${rate_per_night}/night)",
+                description=f"Room Charge ({nights} night{'s' if nights>1 else ''} @ ₹{rate_per_night}/night)",
                 quantity=nights,
                 unit_price=rate_per_night,
                 amount=Decimal(str(nights)) * rate_per_night,
@@ -610,6 +631,8 @@ def walk_in_check_in(request):
             log_activity(request.user, 'WALK_IN', f"Walk-in check-in for {guest.full_name} into Room {selected_room.room_number}.")
             messages.success(request, f"Walk-in check-in successful! Assigned Room {selected_room.room_number}.")
             return redirect('invoice_detail', pk=invoice.pk)
+        else:
+            messages.error(request, "Please review the form. All required fields must be filled and check-out date must be in the future.")
     else:
         initial = {'check_out_date': date.today() + timedelta(days=1)}
         form = WalkInCheckInForm(initial=initial)
@@ -706,13 +729,13 @@ def check_out(request, pk):
                     payment_method=payment_method,
                     transaction_id=transaction_id,
                     notes=f"Check-out payment. {notes}",
-                    recorded_by=request.user
+                    recorded_by=get_current_user(request)
                 )
 
             # Mark Stay as CHECKED_OUT
             stay.status = 'CHECKED_OUT'
             stay.actual_check_out_time = timezone.now()
-            stay.checked_out_by = request.user
+            stay.checked_out_by = get_current_user(request)
             stay.notes = f"{stay.notes}\nCheck-out note: {notes}".strip()
             stay.save()
 
@@ -781,8 +804,8 @@ def add_invoice_item(request, pk):
             item = form.save(commit=False)
             item.invoice = invoice
             item.save()
-            log_activity(request.user, 'ADD_CHARGE', f"Added {item.description} (${item.amount}) to Invoice {invoice.invoice_number}.")
-            messages.success(request, f"Added charge: {item.description} (${item.amount}).")
+            log_activity(request.user, 'ADD_CHARGE', f"Added {item.description} (₹{item.amount}) to Invoice {invoice.invoice_number}.")
+            messages.success(request, f"Added charge: {item.description} (₹{item.amount}).")
         else:
             messages.error(request, "Failed to add charge. Please check form inputs.")
     return redirect('invoice_detail', pk=invoice.pk)
@@ -796,10 +819,10 @@ def add_payment(request, pk):
         if form.is_valid():
             payment = form.save(commit=False)
             payment.invoice = invoice
-            payment.recorded_by = request.user
+            payment.recorded_by = get_current_user(request)
             payment.save()
-            log_activity(request.user, 'PAYMENT', f"Recorded payment ${payment.amount} ({payment.get_payment_method_display()}) on Invoice {invoice.invoice_number}.")
-            messages.success(request, f"Payment of ${payment.amount} recorded successfully.")
+            log_activity(request.user, 'PAYMENT', f"Recorded payment ₹{payment.amount} ({payment.get_payment_method_display()}) on Invoice {invoice.invoice_number}.")
+            messages.success(request, f"Payment of ₹{payment.amount} recorded successfully.")
         else:
             messages.error(request, "Please enter a valid payment amount.")
     return redirect('invoice_detail', pk=invoice.pk)
@@ -851,11 +874,13 @@ def shift_handover_list(request):
         form = ShiftHandoverForm(request.POST)
         if form.is_valid():
             ho = form.save(commit=False)
-            ho.handed_over_by = request.user
+            ho.handed_over_by = get_current_user(request)
             ho.save()
             log_activity(request.user, 'SHIFT_HANDOVER', f"Recorded handover for {ho.get_shift_display()}.")
             messages.success(request, f"Shift handover note recorded successfully.")
             return redirect('shift_handover_list')
+        else:
+            messages.error(request, "Please fill in all required shift handover fields (shift, date, cash count, notes, and pending tasks).")
     else:
         form = ShiftHandoverForm(initial={'date': date.today(), 'shift': 'MORNING'})
 
@@ -946,7 +971,7 @@ def export_departures_csv(request):
     writer = csv.writer(response)
     writer.writerow([
         'Room Number', 'Guest Name', 'Phone', 'Check-In Time',
-        'Expected Departure', 'Rate / Night', 'Balance Due ($)', 'Status'
+        'Expected Departure', 'Rate / Night', 'Balance Due (₹)', 'Status'
     ])
 
     stays = Stay.objects.filter(status='ACTIVE').select_related('guest', 'room', 'invoice')
@@ -971,7 +996,7 @@ def export_revenue_csv(request):
     writer = csv.writer(response)
     writer.writerow([
         'Date & Time', 'Invoice #', 'Guest Name', 'Payment Method',
-        'Amount ($)', 'Transaction ID', 'Cashier / User'
+        'Amount (₹)', 'Transaction ID', 'Cashier / User'
     ])
 
     payments = Payment.objects.select_related('invoice', 'invoice__guest', 'recorded_by').all()

@@ -5,6 +5,26 @@
 {% block page_subtitle %}Visual room inventory matrix, housekeeping status, and quick front desk actions{% endblock %}
 
 {% block content %}
+<!-- Unassigned Reservations Banner -->
+{% if unassigned_reservations %}
+<div class="alert alert-warning border-warning shadow-sm d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <div class="d-flex align-items-center gap-2">
+        <i class="bi bi-calendar-event text-warning fs-5"></i>
+        <div>
+            <strong>{{ unassigned_reservations.count }} Reservation{{ unassigned_reservations.count|pluralize }} Awaiting Room Assignment Today:</strong>
+            {% for ures in unassigned_reservations %}
+                <a href="{% url 'check_in_reservation' ures.pk %}" class="badge bg-dark text-warning text-decoration-none ms-1 p-2">
+                    {{ ures.guest.full_name }} ({{ ures.room_type.code }} - {{ ures.booking_reference }}) &rarr; Assign Room
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+    <a href="{% url 'arrivals_list' %}" class="btn btn-sm btn-dark">
+        <i class="bi bi-box-arrow-in-right me-1"></i> Today's Arrivals
+    </a>
+</div>
+{% endif %}
+
 <!-- Filter Bar -->
 <div class="card-modern mb-3">
     <div class="card-body p-3">
@@ -84,7 +104,7 @@
     <div class="card-body p-3">
         <div class="row g-3">
             {% for item in floor_group.items %}
-            {% with r=item.room stay=item.stay %}
+            {% with r=item.room stay=item.stay reservation=item.reservation %}
             <div class="col-6 col-md-4 col-lg-3 col-xl-2">
                 <div class="room-card status-{{ r.status|lower }} h-100 shadow-sm">
                     <div>
@@ -99,7 +119,7 @@
                         <!-- Type & Rate -->
                         <div class="text-muted small mb-2 d-flex justify-content-between">
                             <span class="fw-medium text-dark">{{ r.room_type.code }}</span>
-                            <span>${{ r.effective_rate }}</span>
+                            <span>₹{{ r.effective_rate }}</span>
                         </div>
 
                         <!-- Clean Status & Occupant Info -->
@@ -116,12 +136,23 @@
                         <div class="text-muted small" style="font-size: 0.72rem;">
                             Dep: {{ stay.expected_check_out|date:"M d" }}
                         </div>
+                        {% elif reservation %}
+                        <div class="guest-tag mb-1 text-primary fw-semibold" title="{{ reservation.guest.full_name }}">
+                            <i class="bi bi-calendar-check text-primary me-1"></i>{{ reservation.guest.full_name }}
+                        </div>
+                        <div class="text-muted small" style="font-size: 0.72rem;">
+                            Res: {{ reservation.booking_reference }}
+                        </div>
                         {% endif %}
                     </div>
 
                     <!-- Action buttons based on status -->
                     <div class="mt-3 pt-2 border-top">
-                        {% if r.status == 'AVAILABLE' %}
+                        {% if reservation %}
+                            <a href="{% url 'check_in_reservation' reservation.pk %}" class="btn btn-sm btn-primary w-100 py-1" style="font-size: 0.78rem;">
+                                <i class="bi bi-box-arrow-in-right me-1"></i> Check In Res
+                            </a>
+                        {% elif r.status == 'AVAILABLE' %}
                             <a href="{% url 'walk_in_check_in' %}?room={{ r.pk }}" class="btn btn-sm btn-outline-success w-100 py-1" style="font-size: 0.78rem;">
                                 <i class="bi bi-person-plus me-1"></i> Check In
                             </a>

@@ -72,11 +72,11 @@
                         </td>
                         <td class="small">{{ dep.guest.phone }}</td>
                         <td class="small">{{ dep.check_in_time|date:"M d, H:i" }}</td>
-                        <td><strong class="text-dark">${{ dep.invoice.total_amount }}</strong></td>
-                        <td class="text-success small">${{ dep.invoice.total_paid }}</td>
+                        <td><strong class="text-dark">₹{{ dep.invoice.total_amount }}</strong></td>
+                        <td class="text-success small">₹{{ dep.invoice.total_paid }}</td>
                         <td>
                             <strong class="{% if dep.invoice.balance_due > 0 %}text-danger fs-6{% else %}text-success{% endif %}">
-                                ${{ dep.invoice.balance_due }}
+                                ₹{{ dep.invoice.balance_due }}
                             </strong>
                         </td>
                         <td>
@@ -118,8 +118,8 @@
                     <span class="badge bg-{{ dep.invoice.status_badge }}">{{ dep.invoice.get_status_display }}</span>
                 </div>
                 <div class="d-flex align-items-center justify-content-between small text-muted mb-2 border-top pt-2">
-                    <span>Folio Total: <strong>${{ dep.invoice.total_amount }}</strong></span>
-                    <span>Balance Due: <strong class="{% if dep.invoice.balance_due > 0 %}text-danger fs-6{% else %}text-success{% endif %}">${{ dep.invoice.balance_due }}</strong></span>
+                    <span>Folio Total: <strong>₹{{ dep.invoice.total_amount }}</strong></span>
+                    <span>Balance Due: <strong class="{% if dep.invoice.balance_due > 0 %}text-danger fs-6{% else %}text-success{% endif %}">₹{{ dep.invoice.balance_due }}</strong></span>
                 </div>
                 <div class="d-flex gap-2">
                     <a href="{% url 'invoice_detail' dep.invoice.pk %}" class="btn btn-sm btn-outline-primary flex-fill py-1">

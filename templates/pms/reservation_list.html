@@ -112,8 +112,8 @@
                         </td>
                         <td>{{ res.nights }} night{{ res.nights|pluralize }}</td>
                         <td>
-                            <strong class="text-dark">${{ res.estimated_total }}</strong>
-                            <div class="text-muted small">${{ res.rate_per_night }}/nt</div>
+                            <strong class="text-dark">₹{{ res.estimated_total }}</strong>
+                            <div class="text-muted small">₹{{ res.rate_per_night }}/nt</div>
                         </td>
                         <td>
                             <span class="badge bg-{{ res.status_badge }} py-1 px-2">

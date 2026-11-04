@@ -84,7 +84,7 @@
                         </td>
                         <td class="small text-muted">{{ a.check_out_date|date:"M d, Y" }}</td>
                         <td>{{ a.nights }} night{{ a.nights|pluralize }}</td>
-                        <td><strong class="text-success">${{ a.estimated_total }}</strong></td>
+                        <td><strong class="text-success">₹{{ a.estimated_total }}</strong></td>
                         <td class="text-end">
                             <a href="{% url 'check_in_reservation' a.pk %}" class="btn btn-sm btn-success d-inline-flex align-items-center gap-1">
                                 <i class="bi bi-box-arrow-in-right"></i> Check In
@@ -125,7 +125,7 @@
                 </div>
                 <div class="d-flex align-items-center justify-content-between small text-muted mb-2 border-top pt-2">
                     <span>{{ a.room_type.code }} ({{ a.nights }} nt{{ a.nights|pluralize }})</span>
-                    <span>Est: <strong class="text-success">${{ a.estimated_total }}</strong></span>
+                    <span>Est: <strong class="text-success">₹{{ a.estimated_total }}</strong></span>
                 </div>
                 <a href="{% url 'check_in_reservation' a.pk %}" class="btn btn-sm btn-success w-100 py-2 d-flex align-items-center justify-content-center gap-1">
                     <i class="bi bi-box-arrow-in-right"></i> Check In Guest

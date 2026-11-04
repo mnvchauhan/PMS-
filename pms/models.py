@@ -21,7 +21,7 @@ class RoomType(models.Model):
         ordering = ['base_rate']
 
     def __str__(self):
-        return f"{self.name} ({self.code}) - ${self.base_rate}/night"
+        return f"{self.name} ({self.code}) - ₹{self.base_rate}/night"
 
     @property
     def total_rooms_count(self):
@@ -431,7 +431,7 @@ class ShiftHandover(models.Model):
     notes = models.TextField(help_text="Events during shift, VIP arrivals, complaints, room repairs")
     pending_matters = models.TextField(help_text="Tasks that must be carried over to the incoming shift")
     cash_in_drawer = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal('0.00'), help_text="Cash count in front desk drawer")
-    handed_over_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, related_name='handovers_given')
+    handed_over_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='handovers_given')
     acknowledged_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='handovers_received')
     created_at = models.DateTimeField(auto_now_add=True)
 

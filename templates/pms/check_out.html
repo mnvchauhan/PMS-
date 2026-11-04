@@ -22,7 +22,7 @@
                         <div class="text-muted small">
                             <span>Phone: {{ stay.guest.phone }}</span> &bull;
                             <span>Category: {{ stay.room.room_type.name }} ({{ stay.room.room_type.code }})</span> &bull;
-                            <span>Rate: <strong>${{ stay.rate_per_night }}</strong>/night</span>
+                            <span>Rate: <strong>₹{{ stay.rate_per_night }}</strong>/night</span>
                         </div>
                     </div>
                     <div class="col-12 col-md-auto text-md-end">
@@ -66,7 +66,7 @@
                                             <div class="text-muted" style="font-size: 0.72rem;">{{ item.get_category_display }}</div>
                                         </td>
                                         <td>{{ item.quantity }}</td>
-                                        <td class="text-end fw-semibold text-dark">${{ item.amount }}</td>
+                                        <td class="text-end fw-semibold text-dark">₹{{ item.amount }}</td>
                                     </tr>
                                     {% empty %}
                                     <tr>
@@ -77,29 +77,29 @@
                                 <tfoot class="border-top small bg-light">
                                     <tr>
                                         <th colspan="3" class="text-end">Subtotal:</th>
-                                        <th class="text-end text-dark">${{ invoice.subtotal }}</th>
+                                        <th class="text-end text-dark">₹{{ invoice.subtotal }}</th>
                                     </tr>
                                     {% if invoice.discount_amount > 0 %}
                                     <tr>
                                         <th colspan="3" class="text-end text-success">Discount:</th>
-                                        <th class="text-end text-success">-${{ invoice.discount_amount }}</th>
+                                        <th class="text-end text-success">-₹{{ invoice.discount_amount }}</th>
                                     </tr>
                                     {% endif %}
                                     <tr>
                                         <th colspan="3" class="text-end">Taxes ({{ invoice.tax_rate_percent }}%):</th>
-                                        <th class="text-end text-dark">${{ invoice.tax_amount }}</th>
+                                        <th class="text-end text-dark">₹{{ invoice.tax_amount }}</th>
                                     </tr>
                                     <tr class="fs-6">
                                         <th colspan="3" class="text-end fw-bold">Total Bill:</th>
-                                        <th class="text-end fw-bold text-dark">${{ invoice.total_amount }}</th>
+                                        <th class="text-end fw-bold text-dark">₹{{ invoice.total_amount }}</th>
                                     </tr>
                                     <tr>
                                         <th colspan="3" class="text-end text-success">Total Paid Already:</th>
-                                        <th class="text-end text-success">-${{ invoice.total_paid }}</th>
+                                        <th class="text-end text-success">-₹{{ invoice.total_paid }}</th>
                                     </tr>
                                     <tr class="fs-5 bg-white">
                                         <th colspan="3" class="text-end fw-bold text-danger">Outstanding Balance:</th>
-                                        <th class="text-end fw-bold text-danger">${{ invoice.balance_due }}</th>
+                                        <th class="text-end fw-bold text-danger">₹{{ invoice.balance_due }}</th>
                                     </tr>
                                 </tfoot>
                             </table>
@@ -127,12 +127,12 @@
                             </div>
 
                             <div class="mb-3">
-                                <label class="form-label fw-semibold small text-secondary">Amount Received Now ($) <span class="text-danger">*</span></label>
+                                <label class="form-label fw-semibold small text-secondary">Amount Received Now (₹) <span class="text-danger">*</span></label>
                                 {{ form.amount_paid }}
                                 {% if form.amount_paid.errors %}
                                 <div class="text-danger small mt-1">{{ form.amount_paid.errors.0 }}</div>
                                 {% endif %}
-                                <div class="form-text small">Pre-filled with the outstanding balance (${{ invoice.balance_due }}).</div>
+                                <div class="form-text small">Pre-filled with the outstanding balance (₹{{ invoice.balance_due }}).</div>
                             </div>
 
                             <div class="mb-3">
@@ -145,7 +145,7 @@
 
                             <div class="row g-2 mb-3">
                                 <div class="col-6">
-                                    <label class="form-label fw-semibold small text-secondary">Manager Discount ($)</label>
+                                    <label class="form-label fw-semibold small text-secondary">Manager Discount (₹)</label>
                                     {{ form.discount_amount }}
                                 </div>
                                 <div class="col-6">

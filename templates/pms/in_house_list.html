@@ -90,10 +90,10 @@
                             </span>
                         </td>
                         <td>{{ stay.nights_count }} nt{{ stay.nights_count|pluralize }}</td>
-                        <td><strong class="text-dark">${{ stay.invoice.total_amount }}</strong></td>
+                        <td><strong class="text-dark">₹{{ stay.invoice.total_amount }}</strong></td>
                         <td>
                             <strong class="{% if stay.invoice.balance_due > 0 %}text-danger{% else %}text-success{% endif %}">
-                                ${{ stay.invoice.balance_due }}
+                                ₹{{ stay.invoice.balance_due }}
                             </strong>
                         </td>
                         <td>
@@ -141,7 +141,7 @@
                 </div>
                 <div class="d-flex align-items-center justify-content-between small text-muted mb-2 border-top pt-2">
                     <span>Dep: <strong class="{% if stay.is_due_today %}text-danger{% else %}text-dark{% endif %}">{{ stay.expected_check_out|date:"M d" }}</strong></span>
-                    <span>Balance: <strong class="{% if stay.invoice.balance_due > 0 %}text-danger fs-6{% else %}text-success{% endif %}">${{ stay.invoice.balance_due }}</strong></span>
+                    <span>Balance: <strong class="{% if stay.invoice.balance_due > 0 %}text-danger fs-6{% else %}text-success{% endif %}">₹{{ stay.invoice.balance_due }}</strong></span>
                 </div>
                 <div class="d-flex gap-2">
                     <a href="{% url 'invoice_detail' stay.invoice.pk %}" class="btn btn-sm btn-outline-primary flex-fill py-1">

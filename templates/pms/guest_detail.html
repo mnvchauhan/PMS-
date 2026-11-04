@@ -74,7 +74,7 @@
 <div class="card-modern mb-4">
     <div class="card-header">
         <span class="fw-semibold"><i class="bi bi-clock-history text-primary me-2"></i>Stay History ({{ stays.count }})</span>
-        <span class="text-muted small">Total Spend: <strong class="text-success">${{ total_spent }}</strong></span>
+        <span class="text-muted small">Total Spend: <strong class="text-success">₹{{ total_spent }}</strong></span>
     </div>
     <div class="card-body p-0">
         <div class="table-responsive">
@@ -104,7 +104,7 @@
                         </td>
                         <td>{{ s.nights_count }} night{{ s.nights_count|pluralize }}</td>
                         <td>
-                            <strong class="text-dark">${{ s.invoice.total_amount }}</strong>
+                            <strong class="text-dark">₹{{ s.invoice.total_amount }}</strong>
                         </td>
                         <td>
                             <span class="badge bg-{{ s.invoice.status_badge }}">{{ s.invoice.get_status_display }}</span>

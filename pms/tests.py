@@ -369,12 +369,49 @@ class FrontDeskOperationsTests(HotelPMSTestCase):
 
 
 class SecurityAndAccessTests(HotelPMSTestCase):
-    def test_unauthenticated_user_redirected(self):
-        # Without logging in
+    def test_unauthenticated_user_access(self):
+        # Direct public access without logging in
         client = Client()
         response = client.get(reverse('dashboard'))
+        self.assertEqual(response.status_code, 200)
+
+    def test_unauthenticated_walk_in_check_in(self):
+        # Walk-in without being logged in (public access mode)
+        client = Client()
+        response = client.post(reverse('walk_in_check_in'), {
+            'first_name': 'Anon',
+            'last_name': 'Guest',
+            'phone': '+1-555-4321',
+            'email': 'anon@example.com',
+            'nationality': 'Domestic',
+            'id_type': 'DRIVING_LICENSE',
+            'id_number': 'DL-112233',
+            'room': self.room_101.pk,
+            'check_out_date': self.tomorrow.isoformat(),
+            'num_occupants': 1,
+            'custom_rate': '100.00',
+            'notes': 'Unauthenticated walk-in'
+        })
         self.assertEqual(response.status_code, 302)
-        self.assertIn('/login/', response.url)
+        res = Reservation.objects.get(guest__phone='+1-555-4321')
+        self.assertIsNone(res.created_by)
+        stay = Stay.objects.get(reservation=res)
+        self.assertIsNone(stay.checked_in_by)
+        self.assertEqual(stay.room.status, 'OCCUPIED')
+
+    def test_unauthenticated_shift_handover(self):
+        client = Client()
+        response = client.post(reverse('shift_handover_list'), {
+            'shift': 'MORNING',
+            'date': self.today.isoformat(),
+            'cash_in_drawer': '250.00',
+            'notes': 'Normal morning shift completed.',
+            'pending_matters': 'None pending.'
+        })
+        self.assertEqual(response.status_code, 302)
+        ho = ShiftHandover.objects.filter(notes='Normal morning shift completed.').first()
+        self.assertIsNotNone(ho)
+        self.assertIsNone(ho.handed_over_by)
 
     def test_masked_guest_id_protection(self):
         guest = Guest.objects.create(

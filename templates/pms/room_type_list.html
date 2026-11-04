@@ -36,7 +36,7 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <strong class="text-success fs-6">${{ rt.base_rate }}</strong>
+                                    <strong class="text-success fs-6">₹{{ rt.base_rate }}</strong>
                                     <span class="text-muted small">/night</span>
                                 </td>
                                 <td>{{ rt.max_occupancy }} person{{ rt.max_occupancy|pluralize }}</td>
@@ -88,7 +88,7 @@
                             {% endif %}
                         </div>
                         <div class="col-6">
-                            <label class="form-label fw-semibold small text-secondary">Base Rate ($) <span class="text-danger">*</span></label>
+                            <label class="form-label fw-semibold small text-secondary">Base Rate (₹) <span class="text-danger">*</span></label>
                             {{ form.base_rate }}
                             {% if form.base_rate.errors %}
                             <div class="text-danger small mt-1">{{ form.base_rate.errors.0 }}</div>

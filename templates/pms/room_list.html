@@ -112,7 +112,7 @@
                             <div class="text-muted small">{{ r.room_type.code }} (Max {{ r.room_type.max_occupancy }})</div>
                         </td>
                         <td>
-                            <strong class="text-dark">${{ r.effective_rate }}</strong>
+                            <strong class="text-dark">₹{{ r.effective_rate }}</strong>
                             {% if r.current_rate %}
                             <span class="badge bg-light text-secondary border small">Custom</span>
                             {% endif %}
