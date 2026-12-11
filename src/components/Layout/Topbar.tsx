@@ -44,7 +44,7 @@ export const Topbar: React.FC<TopbarProps> = ({ onNavigate, onOpenMobileMenu }) 
         <div className="flex items-center gap-2 min-w-0">
           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50/90 border border-amber-200 text-amber-900 text-xs font-semibold truncate shadow-xs">
             <Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-            <span className="truncate font-bold">MNV PMS</span>
+            <span className="truncate font-bold">WCSC PMS</span>
           </div>
           <span className="hidden sm:inline text-slate-300">/</span>
           <span className="hidden sm:inline text-xs text-slate-500 font-medium">Front Desk Portal (₹ INR)</span>

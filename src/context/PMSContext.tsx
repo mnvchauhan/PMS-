@@ -98,7 +98,7 @@ const PMSContext = createContext<PMSContextType | undefined>(undefined);
 
 function loadFromStorage<T>(key: string, fallback: T): T {
   try {
-    const item = localStorage.getItem(`mnv_pms_${key}`) || localStorage.getItem(`grand_horizon_pms_${key}`);
+    const item = localStorage.getItem(`wcsc_pms_${key}`) || localStorage.getItem(`mnv_pms_${key}`) || localStorage.getItem(`grand_horizon_pms_${key}`);
     return item ? JSON.parse(item) : fallback;
   } catch {
     return fallback;
@@ -107,7 +107,7 @@ function loadFromStorage<T>(key: string, fallback: T): T {
 
 function saveToStorage<T>(key: string, value: T) {
   try {
-    localStorage.setItem(`mnv_pms_${key}`, JSON.stringify(value));
+    localStorage.setItem(`wcsc_pms_${key}`, JSON.stringify(value));
   } catch (e) {
     console.error('Storage error', e);
   }

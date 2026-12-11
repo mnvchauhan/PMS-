@@ -1,4 +1,4 @@
-# 🏨 MNV PMS — Luxury Hotel Property Management System
+# 🏨 WCSC PMS — Luxury Hotel Property Management System
 
 A modern, high-performance, and responsive **Hotel Property Management System (PMS)** built with **React 19**, **TypeScript**, **Vite**, and **Tailwind CSS**. Designed specifically for hotel front desks, Guest Service Associates (GSA), and hospitality managers.
 

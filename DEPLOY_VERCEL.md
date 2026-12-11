@@ -1,6 +1,6 @@
-# 🏨 MNV PMS — React & Vercel Deployment Guide
+# 🏨 WCSC PMS — React & Vercel Deployment Guide
 
-Aapka pura Hotel PMS software ab **MNV PMS (React 19 + TypeScript + Tailwind CSS)** me successfully convert ho chuka hai, jisme **INR (₹) currency**, modern luxury UI, aur **1-Click Vercel Deployment** supported hai.
+Aapka pura Hotel PMS software ab **WCSC PMS (React 19 + TypeScript + Tailwind CSS)** me successfully convert ho chuka hai, jisme **INR (₹) currency**, modern luxury UI, aur **1-Click Vercel Deployment** supported hai.
 
 ---
 
@@ -34,7 +34,7 @@ npx vercel
 ```
 Aur prompts follow karein:
 - Link to existing project? **No**
-- Project name: **mnv-pms**
+- Project name: **wcsc-pms**
 - Directory: **./**
 - Override settings? **No**
 
